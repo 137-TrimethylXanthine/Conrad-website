@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Key Metrics | Algae-Based Microplastic Interception</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary-light: #e9f7e9;
+      --primary-mid: #5cdb95;
+      --primary-dark: #0f3d3e;
+      --accent-green: #2ecc71;
+      --text-dark: #2c3e50;
+      --text-light: #5d6d7e;
+      --white: #ffffff;
+      --shadow-light: rgba(46, 204, 113, 0.08);
+      --shadow-medium: rgba(15, 61, 62, 0.1);
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+      background-color: var(--white);
+      color: var(--text-dark);
+      background-image: linear-gradient(to bottom, var(--primary-light) 0%, transparent 100px);
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #1a6d6e 50%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 61, 62, 0.2);
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-green), var(--primary-mid), var(--accent-green));
+    }
+    
+    header h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    header p {
+      font-weight: 300;
+      font-size: 1.4rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.1;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    main {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    section {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px var(--shadow-light);
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(92, 219, 149, 0.1);
+    }
+    
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary-mid), var(--accent-green));
+    }
+    
+    section h2 {
+      color: var(--primary-dark);
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid rgba(92, 219, 149, 0.3);
+    }
+    
+    .lang-content {
+      margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(92, 219, 149, 0.15);
+    }
+    
+    .lang-content:last-of-type {
+      margin-bottom: 2rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .lang-content h3 {
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+      color: var(--primary-dark);
+      font-size: 1.4rem;
+      font-weight: 600;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    
+    .lang-content h3::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+    }
+    
+    .lang-content p {
+      margin-bottom: 1.2rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    
+    .lang-content p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      padding: 0.8rem 1.8rem;
+      background: linear-gradient(135deg, var(--primary-mid), var(--accent-green));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(92, 219, 149, 0.3);
+    }
+    
+    .back-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(92, 219, 149, 0.4);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      background: linear-gradient(to bottom, var(--primary-light) 0%, transparent 100%);
+      margin-top: 4rem;
+      border-top: 1px solid rgba(92, 219, 149, 0.2);
+    }
+    
+    /* 语言切换按钮样式 - 与主页保持一致 */
+    .language-switcher {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+    }
+    
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+    }
+    
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: scale(1.05);
+    }
+    
+    .lang-icon {
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* 语言相关样式 - 与主页保持一致 */
+    [data-lang="en"] {
+      display: none;
+    }
+    
+    [data-lang="zh"] {
+      display: block;
+    }
+    
+    body.lang-en [data-lang="en"] {
+      display: block;
+    }
+    
+    body.lang-en [data-lang="zh"] {
+      display: none;
+    }
+    
+    /* 添加一些装饰元素 */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: 1;
+    }
+    
+    .shape-1 {
+      width: 180px;
+      height: 180px;
+      background: var(--primary-mid);
+      top: -50px;
+      right: -50px;
+    }
+    
+    .shape-2 {
+      width: 130px;
+      height: 130px;
+      background: var(--accent-green);
+      bottom: -30px;
+      left: -30px;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      header {
+        padding: 3rem 1rem 2rem;
+      }
+      
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      header p {
+        font-size: 1.2rem;
+      }
+      
+      section {
+        padding: 2rem;
+      }
+      
+      section h2 {
+        font-size: 1.7rem;
+      }
+      
+      .lang-content h3 {
+        font-size: 1.3rem;
+      }
+      
+      main {
+        margin: 2rem auto;
+      }
+      
+      .language-switcher {
+        top: 1rem;
+        right: 1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      section {
+        padding: 1.5rem;
+      }
+      
+      .lang-content h3 {
+        font-size: 1.2rem;
+      }
+      
+      .lang-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- 装饰形状 -->
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="header-bg"></div>
+  
+  <!-- 语言切换按钮 -->
+  <div class="language-switcher">
+    <button class="lang-btn" id="langToggle">
+      <svg class="lang-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+      </svg>
+      <span id="langText">EN</span>
+    </button>
+  </div>
+  
+  <h1 data-lang="zh">核心指标</h1>
+  <h1 data-lang="en">Key Metrics</h1>
+  <p data-lang="zh">基于海藻材料的微塑料源头拦截系统</p>
+  <p data-lang="en">Algae-Based Microplastic Interception System</p>
+</header>
+
+<main>
+  <section>
+    <h2 data-lang="zh">技术框架</h2>
+    <h2 data-lang="en">Technical Framework</h2>
+
+    <!-- 4.1 Design & Technology -->
+    <div data-lang="en" class="lang-content">
+      <h3>4.1 Innovation Design and Technology</h3>
+      <p>
+        The membrane is constructed using sodium alginate, a polysaccharide derived from brown algae, selected for its biodegradability, renewability, and established use in environmental and biomedical materials. Sodium alginate contains abundant carboxyl and hydroxyl functional groups, providing surface sites capable of interacting with microplastic particles through electrostatic interactions, hydrogen bonding, and enhanced interfacial affinity. These properties make alginate suitable for adsorption-based capture rather than purely mechanical filtration.
+      </p>
+      <p>
+        Structurally, the membrane adopts a crosslinked porous hydrogel architecture formed via ionic crosslinking with calcium ions. This approach produces a mechanically stable yet highly hydrated network that allows water to permeate under low-pressure conditions. Porosity is introduced by controlling polymer concentration and gelation conditions, resulting in interconnected pores that permit continuous water flow while increasing the residence time of suspended microplastics within the membrane matrix.
+      </p>
+      <p>
+        Unlike conventional size-exclusion membranes that rely on pore diameters smaller than target particles, this design prioritizes contact-based capture, enabling retention of microplastics even when their size is smaller than the average pore size.
+      </p>
+      <p>
+        The membrane is designed to operate under gravity-driven flow, where wastewater passes through the porous hydrogel solely due to hydraulic head, without external pumping or pressurization. As water percolates through the membrane, flow velocity decreases and follows tortuous internal pathways, significantly enhancing contact between microplastics and the adsorptive surface.
+      </p>
+      <p>
+        Because the system relies only on gravitational potential energy, operational energy consumption is inherently low. This contrasts with pressure-driven filtration systems, in which energy demand increases sharply with decreasing pore size and fouling resistance. The gravity-driven design also improves compatibility with existing wastewater discharge infrastructure.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>4.1 创新设计与技术</h3>
+      <p>
+        该膜材料选用海藻酸钠，一种来源于褐藻的天然多糖，具有良好的生物可降解性、可再生性以及成熟的环境材料应用基础。海藻酸钠分子链中富含羧基和羟基官能团，可通过静电作用、氢键作用及界面亲和增强效应与微塑料颗粒发生相互作用，从而实现基于吸附机制的捕获，而非单纯依赖机械筛分。
+      </p>
+      <p>
+        在结构上，该膜采用钙离子交联形成的多孔水凝胶架构，在保证机械稳定性的同时保持高度含水状态，使水体能够在低压条件下顺利通过。通过调控聚合物浓度与成胶条件，在膜内部形成连通孔道结构，使水流连续通过的同时，延长悬浮微塑料在膜基体中的停留时间。
+      </p>
+      <p>
+        与传统依赖孔径小于目标颗粒尺寸的筛分型膜不同，该设计强调基于接触的捕获机制，即使微塑料粒径小于平均孔径，也可通过表面吸附作用被有效截留。
+      </p>
+      <p>
+        该膜系统在重力驱动条件下运行，污水仅依靠水头差通过多孔水凝胶结构，无需外部泵送或加压。水体在膜内渗流过程中流速降低，并沿曲折通道运动，从而显著增强微塑料与吸附表面的接触概率。
+      </p>
+      <p>
+        由于系统仅依赖重力势能运行，其整体运行能耗显著低于压力驱动过滤系统，且更易嵌入现有污水排放前端结构。
+      </p>
+    </div>
+
+    <!-- 4.2 Novelty -->
+    <div data-lang="en" class="lang-content">
+      <h3>4.2 Novelty</h3>
+      <p>
+        The novelty of this innovation lies in its system-level approach to microplastic mitigation. Rather than maximizing single-pass removal efficiency, the design targets source-level interception at wastewater discharge points, combining algae-derived biomaterials, adsorption-based capture, and gravity-driven operation.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>4.2 创新性</h3>
+      <p>
+        本创新的核心新颖性在于其系统层面的微塑料治理思路。项目并未追求单次极限去除率，而是通过在污水排放前端实现源头拦截，将海藻基材料、吸附型捕获机制与重力驱动运行方式相结合。
+      </p>
+    </div>
+
+    <!-- 4.3 Performance Metrics -->
+    <div data-lang="en" class="lang-content">
+      <h3>4.3 Performance Metrics</h3>
+      <p>
+        Key performance metrics include microplastic capture efficiency across different particle size ranges, qualitative comparison of energy consumption relative to pressure-driven filtration systems, and compatibility with realistic wastewater flow rates. Emphasis is placed on sustained performance under low-energy operating conditions rather than peak laboratory efficiency.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>4.3 性能指标</h3>
+      <p>
+        核心评估指标包括不同粒径范围内微塑料的捕获效率、与压力驱动过滤系统相比的能耗表现（定性评估），以及与实际污水流量条件的兼容性。项目强调在低能耗运行条件下的稳定性能，而非实验室条件下的极限表现。
+      </p>
+    </div>
+
+    <!-- 4.4 Impact -->
+    <div data-lang="en" class="lang-content">
+      <h3>4.4 Impact</h3>
+      <p>
+        By intercepting microplastics at the source, the membrane reduces downstream treatment burden and limits environmental release. The low-energy operation model contributes to long-term energy savings, while the use of biodegradable materials minimizes secondary environmental impacts.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>4.4 影响</h3>
+      <p>
+        通过在源头拦截微塑料，该膜系统可显著降低后端处理负担并减少微塑料向自然水体的释放。其低能耗运行模式有助于实现长期节能，同时生物可降解材料的使用也降低了二次环境影响。
+      </p>
+    </div>
+
+    <!-- 4.5 Protectability -->
+    <div data-lang="en" class="lang-content">
+      <h3>4.5 Protectability</h3>
+      <p>
+        Potentially protectable aspects include optimization of alginate-based material formulations, porous hydrogel structural design tailored for gravity-driven adsorption, and application frameworks for front-end integration within wastewater systems.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>4.5 可保护性</h3>
+      <p>
+        具备可保护潜力的要素包括海藻酸钠材料体系的优化、多孔水凝胶结构在重力驱动吸附中的专用设计，以及其在污水排放前端集成的应用模式。
+      </p>
+    </div>
+
+    <a class="back-link" href="index.html" data-lang="zh">← 返回主页</a>
+    <a class="back-link" href="index.html" data-lang="en">← Back to Home</a>
+  </section>
+</main>
+
+<footer>
+  <div data-lang="zh">© 2025 团队名称 ｜ 保留所有权利</div>
+  <div data-lang="en">© 2025 Team Name ｜ All Rights Reserved</div>
+</footer>
+
+<script>
+  // 语言切换功能 - 与主页保持一致
+  document.addEventListener('DOMContentLoaded', function() {
+    const langToggle = document.getElementById('langToggle');
+    const langText = document.getElementById('langText');
+    const body = document.body;
+    
+    // 检查本地存储中的语言设置
+    const savedLang = localStorage.getItem('preferredLang');
+    if (savedLang === 'en') {
+      body.classList.add('lang-en');
+      langText.textContent = '中';
+    } else {
+      langText.textContent = 'EN';
+    }
+    
+    // 切换语言
+    langToggle.addEventListener('click', function() {
+      if (body.classList.contains('lang-en')) {
+        // 切换到中文
+        body.classList.remove('lang-en');
+        langText.textContent = 'EN';
+        localStorage.setItem('preferredLang', 'zh');
+      } else {
+        // 切换到英文
+        body.classList.add('lang-en');
+        langText.textContent = '中';
+        localStorage.setItem('preferredLang', 'en');
+      }
+    });
+    
+    // 监听语言设置变化（用于跨页面同步）
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'preferredLang') {
+        if (e.newValue === 'en') {
+          body.classList.add('lang-en');
+          langText.textContent = '中';
+        } else {
+          body.classList.remove('lang-en');
+          langText.textContent = 'EN';
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

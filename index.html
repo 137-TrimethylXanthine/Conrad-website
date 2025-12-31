@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Algae-Based Microplastic Interception Membrane</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary-light: #e9f7e9;
+      --primary-mid: #5cdb95;
+      --primary-dark: #0f3d3e;
+      --accent-green: #2ecc71;
+      --text-dark: #2c3e50;
+      --text-light: #5d6d7e;
+      --white: #ffffff;
+      --shadow-light: rgba(46, 204, 113, 0.08);
+      --shadow-medium: rgba(15, 61, 62, 0.1);
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--white);
+      color: var(--text-dark);
+      background-image: linear-gradient(to bottom, var(--primary-light) 0%, transparent 100px);
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #1a6d6e 50%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 61, 62, 0.2);
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-green), var(--primary-mid), var(--accent-green));
+    }
+    
+    header h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    header h2 {
+      font-weight: 300;
+      font-size: 1.4rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.1;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    section {
+      margin-bottom: 4rem;
+      position: relative;
+    }
+    
+    section h3 {
+      margin-bottom: 1.5rem;
+      color: var(--primary-dark);
+      font-size: 1.8rem;
+      font-weight: 600;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-mid);
+      display: inline-block;
+    }
+    
+    .concept {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px var(--shadow-light);
+      border-left: 5px solid var(--accent-green);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .concept:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(46, 204, 113, 0.15);
+    }
+    
+    .placeholder {
+      color: var(--text-light);
+      font-style: italic;
+      line-height: 1.8;
+      margin: 0;
+    }
+    
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .nav-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 20px var(--shadow-light);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(92, 219, 149, 0.1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-mid), var(--accent-green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(46, 204, 113, 0.15);
+      border-color: rgba(92, 219, 149, 0.3);
+    }
+    
+    .nav-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .nav-card h4 {
+      margin-bottom: 0.8rem;
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    
+    .nav-card p {
+      color: var(--text-light);
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      background: linear-gradient(to bottom, var(--primary-light) 0%, transparent 100%);
+      margin-top: 4rem;
+      border-top: 1px solid rgba(92, 219, 149, 0.2);
+    }
+    
+    /* 语言切换按钮样式 */
+    .language-switcher {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+    }
+    
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+    }
+    
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: scale(1.05);
+    }
+    
+    .lang-icon {
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* 语言相关样式 */
+    [data-lang="en"] {
+      display: none;
+    }
+    
+    [data-lang="zh"] {
+      display: block;
+    }
+    
+    body.lang-en [data-lang="en"] {
+      display: block;
+    }
+    
+    body.lang-en [data-lang="zh"] {
+      display: none;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      header {
+        padding: 3rem 1rem 2rem;
+      }
+      
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      header h2 {
+        font-size: 1.2rem;
+      }
+      
+      .nav-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .concept {
+        padding: 1.8rem;
+      }
+      
+      main {
+        margin: 2rem auto;
+      }
+      
+      section h3 {
+        font-size: 1.5rem;
+      }
+      
+      .language-switcher {
+        top: 1rem;
+        right: 1rem;
+      }
+    }
+    
+    /* 添加一些装饰元素 */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: 1;
+    }
+    
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-mid);
+      top: -50px;
+      right: -50px;
+    }
+    
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      background: var(--accent-green);
+      bottom: -30px;
+      left: -30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- 装饰形状 -->
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="header-bg"></div>
+  
+  <!-- 语言切换按钮 -->
+  <div class="language-switcher">
+    <button class="lang-btn" id="langToggle">
+      <svg class="lang-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+      </svg>
+      <span id="langText">EN</span>
+    </button>
+  </div>
+  
+  <h1 data-lang="zh">啊不对不队</h1>
+  <h1 data-lang="en">A BuduiBudui</h1>
+  <h2 data-lang="zh">基于海藻材料的微塑料源头拦截系统</h2>
+  <h2 data-lang="en">Algae-Based Microplastic Interception System</h2>
+</header>
+
+<main>
+  <!-- Concept / Philosophy -->
+  <section>
+    <h3 data-lang="zh">团队理念</h3>
+    <h3 data-lang="en">Our Philosophy</h3>
+    <div class="concept">
+      <p data-lang="zh" class="placeholder">
+        藻净未来，微塑无踪
+      </p>
+      <p data-lang="en" class="placeholder">
+        Algae Power, Clean Water. 
+      </p>
+    </div>
+  </section>
+
+  <!-- Navigation to internal pages -->
+  <section>
+    <h3 data-lang="zh">项目板块</h3>
+    <h3 data-lang="en">Explore the Project</h3>
+    <div class="nav-grid">
+      <a class="nav-card" href="elevator-pitch.html">
+        <h4 data-lang="en">Elevator Pitch</h4>
+        <h4 data-lang="zh">项目概述</h4>
+        <p data-lang="en">Project overview and core ideas</p>
+        <p data-lang="zh">项目概述与核心想法</p>
+      </a>
+      <a class="nav-card" href="team.html">
+        <h4 data-lang="en">Team</h4>
+        <h4 data-lang="zh">团队介绍</h4>
+        <p data-lang="en">Team background and roles</p>
+        <p data-lang="zh">团队背景与分工</p>
+      </a>
+      <a class="nav-card" href="opportunity.html">
+        <h4 data-lang="en">Opportunity</h4>
+        <h4 data-lang="zh">研究机遇</h4>
+        <p data-lang="en">Problem background and research opportunities</p>
+        <p data-lang="zh">问题背景与研究机遇</p>
+      </a>
+      <a class="nav-card" href="key-metrics.html">
+        <h4 data-lang="en">Key Metrics</h4>
+        <h4 data-lang="zh">关键技术</h4>
+        <p data-lang="en">Technical solutions, innovation and indicators</p>
+        <p data-lang="zh">技术方案、创新性与指标</p>
+      </a>
+      <a class="nav-card" href="validation.html">
+        <h4 data-lang="en">Validation & Progress</h4>
+        <h4 data-lang="zh">验证进展</h4>
+        <p data-lang="en">Verification path and current progress</p>
+        <p data-lang="zh">验证路径与当前进展</p>
+      </a>
+      <a class="nav-card" href="market.html">
+        <h4 data-lang="en">Market Analysis</h4>
+        <h4 data-lang="zh">市场分析</h4>
+        <p data-lang="en">Market size and potential</p>
+        <p data-lang="zh">市场规模与潜力</p>
+      </a>
+      <a class="nav-card" href="competition.html">
+        <h4 data-lang="en">Competition</h4>
+        <h4 data-lang="zh">竞争分析</h4>
+        <p data-lang="en">Competitive landscape analysis</p>
+        <p data-lang="zh">竞争格局分析</p>
+      </a>
+      <a class="nav-card" href="marketing.html">
+        <h4 data-lang="en">Marketing</h4>
+        <h4 data-lang="zh">营销推广</h4>
+        <p data-lang="en">Marketing and promotion strategies</p>
+        <p data-lang="zh">营销与推广策略</p>
+      </a>
+      <a class="nav-card" href="business-model.html">
+        <h4 data-lang="en">Business Model</h4>
+        <h4 data-lang="zh">商业模式</h4>
+        <p data-lang="en">Business model and revenue streams</p>
+        <p data-lang="zh">商业模式与收入来源</p>
+      </a>
+      <a class="nav-card" href="financing-plan.html">
+        <h4 data-lang="en">Financing Plan</h4>
+        <h4 data-lang="zh">融资计划</h4>
+        <p data-lang="en">Financing strategy and plan</p>
+        <p data-lang="zh">融资策略与计划</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div data-lang="zh">© 2025 团队名称 ｜ 保留所有权利</div>
+  <div data-lang="en">© 2025 Team Name ｜ All Rights Reserved</div>
+</footer>
+
+<script>
+  // 语言切换功能
+  document.addEventListener('DOMContentLoaded', function() {
+    const langToggle = document.getElementById('langToggle');
+    const langText = document.getElementById('langText');
+    const body = document.body;
+    
+    // 检查本地存储中的语言设置
+    const savedLang = localStorage.getItem('preferredLang');
+    if (savedLang === 'en') {
+      body.classList.add('lang-en');
+      langText.textContent = '中';
+    } else {
+      langText.textContent = 'EN';
+    }
+    
+    // 切换语言
+    langToggle.addEventListener('click', function() {
+      if (body.classList.contains('lang-en')) {
+        // 切换到中文
+        body.classList.remove('lang-en');
+        langText.textContent = 'EN';
+        localStorage.setItem('preferredLang', 'zh');
+      } else {
+        // 切换到英文
+        body.classList.add('lang-en');
+        langText.textContent = '中';
+        localStorage.setItem('preferredLang', 'en');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

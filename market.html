@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Market | Algae-Based Microplastic Interception</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary-light: #e9f7e9;
+      --primary-mid: #5cdb95;
+      --primary-dark: #0f3d3e;
+      --accent-green: #2ecc71;
+      --text-dark: #2c3e50;
+      --text-light: #5d6d7e;
+      --white: #ffffff;
+      --shadow-light: rgba(46, 204, 113, 0.08);
+      --shadow-medium: rgba(15, 61, 62, 0.1);
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--white);
+      color: var(--text-dark);
+      background-image: linear-gradient(to bottom, var(--primary-light) 0%, transparent 100px);
+      min-height: 100vh;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #1a6d6e 50%, var(--primary-mid) 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 61, 62, 0.2);
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-green), var(--primary-mid), var(--accent-green));
+    }
+    
+    header h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    header p {
+      font-weight: 300;
+      font-size: 1.2rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.1;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    
+    section {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px var(--shadow-light);
+      margin-bottom: 3rem;
+      border-left: 5px solid var(--accent-green);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(46, 204, 113, 0.15);
+    }
+    
+    section h2 {
+      margin-bottom: 1.5rem;
+      color: var(--primary-dark);
+      font-size: 1.8rem;
+      font-weight: 600;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-mid);
+      display: inline-block;
+    }
+    
+    .lang-content {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(92, 219, 149, 0.2);
+    }
+    
+    .lang-content:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .lang-content h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    
+    .lang-content p {
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      text-decoration: none;
+      color: var(--primary-mid);
+      font-weight: 600;
+      transition: color 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      background: rgba(92, 219, 149, 0.1);
+    }
+    
+    .back-link:hover {
+      color: var(--primary-dark);
+      background: rgba(92, 219, 149, 0.2);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      background: linear-gradient(to bottom, var(--primary-light) 0%, transparent 100%);
+      margin-top: 4rem;
+      border-top: 1px solid rgba(92, 219, 149, 0.2);
+    }
+    
+    /* 语言切换按钮样式 */
+    .language-switcher {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+    }
+    
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+    }
+    
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: scale(1.05);
+    }
+    
+    .lang-icon {
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* 语言相关样式 */
+    [data-lang="en"] {
+      display: none;
+    }
+    
+    [data-lang="zh"] {
+      display: block;
+    }
+    
+    body.lang-en [data-lang="en"] {
+      display: block;
+    }
+    
+    body.lang-en [data-lang="zh"] {
+      display: none;
+    }
+    
+    /* 装饰形状 */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: 1;
+    }
+    
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-mid);
+      top: -50px;
+      right: -50px;
+    }
+    
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      background: var(--accent-green);
+      bottom: -30px;
+      left: -30px;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      header {
+        padding: 3rem 1rem 2rem;
+      }
+      
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      header p {
+        font-size: 1rem;
+      }
+      
+      section {
+        padding: 1.8rem;
+      }
+      
+      main {
+        margin: 2rem auto;
+      }
+      
+      section h2 {
+        font-size: 1.5rem;
+      }
+      
+      .language-switcher {
+        top: 1rem;
+        right: 1rem;
+      }
+      
+      .lang-content h3 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- 装饰形状 -->
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="header-bg"></div>
+  
+  <!-- 语言切换按钮 -->
+  <div class="language-switcher">
+    <button class="lang-btn" id="langToggle">
+      <svg class="lang-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+      </svg>
+      <span id="langText">EN</span>
+    </button>
+  </div>
+  
+  <h1 data-lang="zh">市场分析</h1>
+  <h1 data-lang="en">Market</h1>
+  <p data-lang="zh">基于海藻材料的微塑料源头拦截系统</p>
+  <p data-lang="en">Algae-Based Microplastic Interception System</p>
+</header>
+
+<main>
+  <section>
+    <h2 data-lang="zh">市场分析</h2>
+    <h2 data-lang="en">Market Analysis</h2>
+
+    <!-- 6.1 Customers and Target Market Segments -->
+    <div data-lang="en" class="lang-content">
+      <h3>6.1 Customers and Target Market Segments</h3>
+      <p>
+        The core customers of our product include municipal wastewater treatment plants, enterprises with high microplastic emissions such as pharmaceutical, electronic, and food & beverage companies, as well as environmental engineering firms. Our target market segments cover municipal sewage preliminary treatment, industrial high-emission wastewater interception, and decentralized sewage treatment in villages, towns and remote areas.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>6.1 客户与目标市场细分</h3>
+      <p>
+        本产品的核心客户包括市政污水处理厂、制药/电子/食品饮料等高微塑料排放企业以及环境工程公司。目标市场细分涵盖市政污水预处理、工业高排放废水拦截、以及村镇及偏远地区分散式污水处理。
+      </p>
+    </div>
+
+    <!-- 6.2 Importance of Multiple Customer Types -->
+    <div data-lang="en" class="lang-content">
+      <h3>6.2 Importance of Multiple Customer Types</h3>
+      <p>
+        Municipal customers primarily focus on policy compliance, long-term operational costs (energy consumption and maintenance), and compatibility with existing facilities. In contrast, industrial customers prioritize stable interception efficiency for microplastics of specific particle sizes, low-energy operation, and material environmental friendliness.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>6.2 多元客户类型的重要性</h3>
+      <p>
+        市政客户主要关注政策合规性、长期运营成本（能耗和维护）以及与现有设施的兼容性；工业客户则更看重对特定粒径微塑料的稳定拦截效率、低能耗运行以及材料环保性。
+      </p>
+    </div>
+
+    <!-- 6.3 Market Opportunity Scale -->
+    <div data-lang="en" class="lang-content">
+      <h3>6.3 Market Opportunity Scale</h3>
+      <p>
+        Global policies on microplastic management are becoming increasingly stringent. The global wastewater treatment membrane market is projected to exceed 30 billion US dollars by 2030, with preliminary interception technologies accounting for a 15%–20% share of this segment. Demand continues to grow robustly in core growth areas such as industrial wastewater treatment (with an annual growth rate of 18%–22%) and the upgrading of aging wastewater treatment plants, indicating substantial market opportunities for our product.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>6.3 市场机遇规模</h3>
+      <p>
+        全球微塑料管控政策日趋严格，预计2030年全球污水处理膜市场规模将超300亿美元，其中源头拦截技术占该细分市场的15%-20%份额。工业废水处理（年增长率18%-22%）和老旧污水处理厂升级改造等核心增长领域需求持续旺盛，为本产品提供了可观的市场机遇。
+      </p>
+    </div>
+
+    <!-- 6.4 Decision-makers and Payers -->
+    <div data-lang="en" class="lang-content">
+      <h3>6.4 Decision-makers and Payers</h3>
+      <p>
+        The purchasing decision-makers for our product are mostly the operation departments of wastewater treatment plants, the environmental protection departments of enterprises, or the procurement departments of engineering companies, who focus on technical adaptability and cost-effectiveness. Payers are typically municipal authorities, corporate headquarters, or project investors, who attach greater importance to long-term return on investment and policy compliance value. The demands of these two parties are highly aligned.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>6.4 决策者与支付方</h3>
+      <p>
+        本产品的采购决策者多为污水处理厂运营部门、企业环保部门或工程公司采购部门，关注技术适应性与成本效益；支付方多为市政主管部门、企业总部或项目投资方，更看重长期投资回报与政策合规价值，二者需求高度一致。
+      </p>
+    </div>
+
+    <!-- 6.5 Industry Ecosystem -->
+    <div data-lang="en" class="lang-content">
+      <h3>6.5 Industry Ecosystem</h3>
+      <p>
+        In terms of the industry ecosystem, the upstream consists of suppliers of biomaterials such as sodium alginate and membrane module manufacturers; the midstream comprises technology R&D institutions and environmental engineering integrators; the downstream includes municipal and industrial end-users as well as environmental supervision authorities. The relationship among the three tiers is as follows: downstream regulatory authorities drive demand release through policies; midstream and upstream engineering companies serve as core channels; scientific research institutions provide technical support. Together, they form a coordinated "policy-technology-application" ecosystem.
+      </p>
+    </div>
+
+    <div data-lang="zh" class="lang-content">
+      <h3>6.5 行业生态系统</h3>
+      <p>
+        行业生态系统方面，上游为海藻酸钠等生物材料供应商、膜组件制造企业；中游为技术研发机构与环境工程集成商；下游为市政与工业终端用户及环境监管部门。三者关系如下：下游监管部门通过政策驱动需求释放；中上游工程公司作为核心渠道；科研机构提供技术支持，共同构成"政策-技术-应用"协同的生态系统。
+      </p>
+    </div>
+
+    <a class="back-link" href="index.html" data-lang="zh">← 返回主页</a>
+    <a class="back-link" href="index.html" data-lang="en">← Back to Home</a>
+  </section>
+</main>
+
+<footer>
+  <div data-lang="zh">© 2025 团队名称 ｜ 保留所有权利</div>
+  <div data-lang="en">© 2025 Team Name ｜ All Rights Reserved</div>
+</footer>
+
+<script>
+  // 语言切换功能 - 与主页保持一致
+  document.addEventListener('DOMContentLoaded', function() {
+    const langToggle = document.getElementById('langToggle');
+    const langText = document.getElementById('langText');
+    const body = document.body;
+    
+    // 检查本地存储中的语言设置
+    const savedLang = localStorage.getItem('preferredLang');
+    if (savedLang === 'en') {
+      body.classList.add('lang-en');
+      langText.textContent = '中';
+    } else {
+      langText.textContent = 'EN';
+    }
+    
+    // 切换语言
+    langToggle.addEventListener('click', function() {
+      if (body.classList.contains('lang-en')) {
+        // 切换到中文
+        body.classList.remove('lang-en');
+        langText.textContent = 'EN';
+        localStorage.setItem('preferredLang', 'zh');
+      } else {
+        // 切换到英文
+        body.classList.add('lang-en');
+        langText.textContent = '中';
+        localStorage.setItem('preferredLang', 'en');
+      }
+    });
+    
+    // 监听语言设置变化（用于跨页面同步）
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'preferredLang') {
+        if (e.newValue === 'en') {
+          body.classList.add('lang-en');
+          langText.textContent = '中';
+        } else {
+          body.classList.remove('lang-en');
+          langText.textContent = 'EN';
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
